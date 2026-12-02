@@ -106,9 +106,11 @@ export default function DownloadSections({
     </section>
   );
 
-  // Nothing installable on this device yet, so collect emails for early access
-  // instead of offering a button that leads nowhere.
-  if (!primary) {
+  // Nothing installable anywhere yet (the pre-beta state), so collect emails
+  // for early access instead of offering a button that leads nowhere. A device
+  // with no channel of its own while the stores are live (a computer, with no
+  // web app) gets the store view below instead, minus the recommended button.
+  if (live.length === 0) {
     return shell(
       <>
           <div style={eyebrow}>{t('eyebrow')}</div>
@@ -165,7 +167,7 @@ export default function DownloadSections({
 
   // Same tab for every option: on a phone a new tab strands the user, and the
   // store apps intercept their own URLs regardless.
-  const PrimaryIcon = ICONS[primary].Icon;
+  const PrimaryIcon = primary ? ICONS[primary].Icon : null;
 
   return shell(
       <>
@@ -176,6 +178,7 @@ export default function DownloadSections({
         <p style={{ fontSize: 'clamp(17px,1.9vw,20px)', lineHeight: 1.75, color: C.ink2, margin: '0 0 32px', maxWidth: 620 }}>{t('subtitle')}</p>
 
         {/* Recommended */}
+        {primary && PrimaryIcon && (<>
         <div style={{ fontFamily: FONT.cairo, fontWeight: 700, fontSize: 15, color: C.ink2, marginBottom: 12 }}>{t(`for.${view}`)}</div>
         <a
           href={urls[primary]}
@@ -188,6 +191,7 @@ export default function DownloadSections({
           {label(primary, 'lg')}
           <ArrowRight style={{ width: 20, height: 20, marginInlineStart: 6, transform: arrowFlip, flex: 'none' }} />
         </a>
+        </>)}
 
         {primary === 'apk' && (
           <p style={{ fontSize: 15, lineHeight: 1.7, color: C.ink2, margin: '16px 0 0', maxWidth: 560 }}>
@@ -206,8 +210,8 @@ export default function DownloadSections({
 
         {/* Everything else that is live, then the stores that aren't yet. */}
         {(others.length > 0 || pending.length > 0) && (
-          <div style={{ marginTop: 44, paddingTop: 28, borderTop: `1px solid ${C.border}` }}>
-            <h2 style={{ fontFamily: FONT.cairo, fontWeight: 700, fontSize: 19, color: C.ink, margin: '0 0 16px' }}>{t('otherTitle')}</h2>
+          <div style={primary ? { marginTop: 44, paddingTop: 28, borderTop: `1px solid ${C.border}` } : undefined}>
+            <h2 style={{ fontFamily: FONT.cairo, fontWeight: 700, fontSize: 19, color: C.ink, margin: '0 0 16px' }}>{t(primary ? 'otherTitle' : 'beta.availableNow')}</h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               {others.map((c) => {
                 const { Icon, size } = ICONS[c];
