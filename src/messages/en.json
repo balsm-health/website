@@ -777,7 +777,7 @@
   },
   "downloadMeta": {
     "title": "Download the Balsm app",
-    "description": "On iPhone and Android: Arabic-first, works offline, and your data stays on your device.",
+    "description": "On iPhone, Android and Huawei phones: Arabic-first, works offline, and your data stays on your device.",
     "betaTitle": "Balsm app beta: get early access",
     "betaDescription": "The Balsm patient app beta is almost here. Leave your email and we'll send you early access as soon as it opens."
   },
@@ -1485,7 +1485,7 @@
         {
           "topic": "start",
           "q": "Which devices does the app run on?",
-          "a": "Balsm is available now on iPhone and Android, and is coming soon to Huawei AppGallery. Get it from the Download page."
+          "a": "Balsm is available now on iPhone and Android, and on Huawei phones through AppGallery. Get it from the Download page."
         },
         {
           "topic": "start",

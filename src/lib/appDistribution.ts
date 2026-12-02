@@ -22,7 +22,7 @@ export const DISTRIBUTION = {
   /** Google Play listing: `https://play.google.com/store/apps/details?id=${APP_ID}`. */
   play: `https://play.google.com/store/apps/details?id=${APP_ID}` as string | null,
   /** AppGallery listing: 'https://appgallery.huawei.com/app/C110000000'. */
-  appGallery: null as string | null,
+  appGallery: 'https://appgallery.huawei.com/app/C119947083' as string | null,
   /**
    * `true` once a production tag (vX.Y.Z, no -alpha/-beta) has published
    * `balsm-production.apk` to GitHub Releases, signed with the release key —
